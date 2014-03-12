@@ -119,3 +119,5 @@ Here is some example code for plotting losses (assuming `conn` is a connection t
     l1 = plt.plot(xticks, B)
     plt.legend((l0[0], l1[0]), ('test', 'train'))
     plt.title('Error Rate %.2f' % A[-10:].mean())
+
+In this code, the training error is averaged over the timepoints between the checkpoints.   
