@@ -70,7 +70,7 @@ The record in the collection described in the previous section contains all of t
 
 The gpumodel.IGPUModel.load_checkpoint_from_db method provides a convenient way to load checkpoints:
 
-    X = gpumodel.IGPUModel.load_checkpoint_fs_db(query, 
+    X = gpumodel.IGPUModel.load_checkpoint_from_db(query, 
                   checkpoint_fs_host, checkpoint_fs_port, 
                   checkpoint_db_name, checkpoint_fs_name, only_rec=False)
 
