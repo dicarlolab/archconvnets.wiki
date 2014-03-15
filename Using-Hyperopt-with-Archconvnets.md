@@ -58,6 +58,10 @@ Also start up some worker processes
 
 Notice that the environment variable "BANDIT_GPU" is used to specify which gpu to use.  The setting for this environment variable is read by the bandit evaluation function.  The --mongo setting points to the database where hyperopt jobs are put -- e.g. the `dbname` parameter discussed above. 
 
+The worker processes will automatically look at the hyperopt database, see which jobs are new (e.g. haven't been evaluated yet), run them, and put the results back.   I typically run the worker processes in there own screen sessions and periodically monitor them. 
+
+All during the process, you can then look in the hyperopt database to see which jobs are new, running, finished (correctly, with a loss value) or terminated in errror.  
+
 # Important Details
 
 Use dicarlolab master branch of pyll.   See https://github.com/dicarlolab/pyll.git.  
