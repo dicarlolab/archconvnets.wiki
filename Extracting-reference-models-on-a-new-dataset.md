@@ -1,11 +1,20 @@
+Preliminary
+----------------
 First, create a dataset object (see dldata.stimulus_sets.dataset_templates for ImageDatasetBase which you can extend)
 
 Next, install this package and dldata (see readmes of each for how to install)
 
 Now you can use extractnet.py to extract images. Here is an example:
 
+
+Example Command
+--------------------
 python extractnet.py --test-range=0-10080 --train-range=0 --data-provider=general-cropped --load-query='{"experiment_data.experiment_id": "mytestrun2"}' --feature-layer=pool3_11b,pool3_11a --data-path=/export/imgnet_storage_full/ardila/imagenet_batches --dp-params='{"meta_attribute": "synset", "preproc": {"normalize": false, "dtype": "float32", "resize_to": [128, 128], "mode": "RGB", "crop":[0,0, 128, 128], "mask": null}, "batch_size": 128, "dataset_name": ["imagenet.dldatasets", "ChallengeSynsets2013_offline"]}' --feature-path=/export/imgnet_storage_full/ardila/imgnet_features --write-db=1 --write-disk=0
 
 Options
 You can check what each of these options mean by running
 python extractnet.py
+
+Using the features
+---------------------
+The features will now be available to the dataset via a lazy array using the get_features() method. (See documentation for get_features and get_extractions)
