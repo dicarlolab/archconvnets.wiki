@@ -17,4 +17,4 @@ python extractnet.py
 
 Using the features
 ---------------------
-The features will now be available to the dataset via a lazy array using the get_features() method. (See documentation for get_features and get_extractions)
+The features will now be available to the dataset via a lazy array using the get_features() method. (See documentation in ImageDatasetBase for get_features and get_extractions)
