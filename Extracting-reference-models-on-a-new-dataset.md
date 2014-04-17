@@ -13,7 +13,8 @@ python extractnet.py --test-range=0-10080 --train-range=0 --data-provider=genera
 
 Options
 You can check what each of these options mean by running
-python extractnet.py
+python extractnet.py (in archconvnet/archconvnet/convnet/)
+python convnet.py
 
 Using the features
 ---------------------
