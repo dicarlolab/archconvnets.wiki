@@ -1,4 +1,3 @@
-
 Move to convnet folder first
 ```
 cd archconvnets/archconvnets/convnet
@@ -9,6 +8,7 @@ Load the model (see [database format](https://github.com/dicarlolab/archconvnets
 
 ``` python
 import gpumodel
+edata = {'experiment_id':'nyu_model'}
 X = gpumodel.IGPUModel.load_checkpoint_from_db(edata, 'localhost', 29101, 'nyu_model', 'models', only_rec=False)
 ```
 
