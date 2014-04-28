@@ -9,11 +9,13 @@ Now you can use extractnet.py to extract images. Here is an example:
 
 Example Command
 --------------------
-python extractnet.py --test-range=0-10080 --train-range=0 --data-provider=general-cropped --load-query='{"experiment_data.experiment_id": "mytestrun2"}' --feature-layer=pool3_11b,pool3_11a --data-path=/export/imgnet_storage_full/ardila/imagenet_batches --dp-params='{"meta_attribute": "synset", "preproc": {"normalize": false, "dtype": "float32", "resize_to": [128, 128], "mode": "RGB", "crop":[0,0, 128, 128], "mask": null}, "batch_size": 128, "dataset_name": ["imagenet.dldatasets", "ChallengeSynsets2013_offline"]}' --feature-path=/export/imgnet_storage_full/ardila/imgnet_features --write-db=1 --write-disk=0
+python extractnet.py --test-range=0-5039 --train-range=0 --data-provider=general-cropped --checkpoint-fs-port=29101 --checkpoint-fs-name=models --checkpoint-db=reference_models --load-query='{"experiment_data.experiment_id": "nyu_model"}' --feature-layer=pool3_11b,pool3_11a --data-path=/export/storage2/ardila/small_challenge_batchess --dp-params='{"crop_border": 16, "meta_attribute": "synset", "preproc": {"normalize": false, "dtype": "float32", "resize_to": [256, 256], "mode": "RGB", "mask": null}, "batch_size": 256, "dataset_name": ["imagenet.dldatasets", "ChallengeSynsets2013_offline"]}' --write-db=1 --write-disk=0
 
 Options
 You can check what each of these options mean by running
+
 python extractnet.py (in archconvnet/archconvnet/convnet/)
+
 python convnet.py
 
 Using the features
