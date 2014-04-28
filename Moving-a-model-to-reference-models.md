@@ -1,12 +1,11 @@
 
-
 Move to convnet folder first
 ```
 cd archconvnets/archconvnets/convnet
 ipython
 ```
 
-Load the model (see [database_format](https://github.com/dicarlolab/archconvnets/wiki/Convnet-Checkpoint-Database-Storage-Format,-Access-and-Usage) for more details)
+Load the model (see [database format](https://github.com/dicarlolab/archconvnets/wiki/Convnet-Checkpoint-Database-Storage-Format,-Access-and-Usage) for more details)
 
 ``` python
 import gpumodel
