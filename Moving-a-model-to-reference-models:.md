@@ -1,0 +1,37 @@
+Load the model (see database format for more details)
+
+Move to convnet folder first
+```
+cd archconvnets/archconvnets/convnet
+ipython
+```
+
+``` python
+import gpumodel
+X = gpumodel.IGPUModel.load_checkpoint_from_db(edata, 'localhost', 29101, 'nyu_model', 'models', only_rec=False)
+```
+
+From this dictionary, split it up into a blob and the meta
+
+```
+import cPickle
+import collections
+blob_dict = collections.OrderedDict([("model_state", X['model_state']), ("op", X['op'])])
+
+blob = cPickle.dumps(blob_dict, protocol=cPickle.HIGHEST_PROTOCOL)
+```
+Load the reference model grid file system
+```
+import pymongo as pm
+import gridfs
+db = pm.MongoClient(port=29101)['reference_models']
+fs = gridfs.GridFS(db, 'models')
+```
+Store the blob and record in the standard format
+```
+fs.put(blob, **X['rec'])
+```
+
+
+
+
