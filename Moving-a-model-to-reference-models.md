@@ -1,4 +1,4 @@
-Load the model (see database format for more details)
+Load the model (see [database_format](https://github.com/dicarlolab/archconvnets/wiki/Convnet-Checkpoint-Database-Storage-Format,-Access-and-Usage) for more details)
 
 Move to convnet folder first
 ```
