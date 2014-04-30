@@ -4,6 +4,15 @@ First, create a dataset object (see dldata.stimulus_sets.dataset_templates for I
 
 Next, install this package and dldata (see readmes of each for how to install)
 
+You need to know how many batches are in your dataset. This can be computed as such:
+
+```python
+import numpy as np
+batchsize = 128 # A good choice for the NYU model since it is large
+np.ceil(len(dataset.meta)/batchsize)
+```
+
+
 Now you can use extractnet.py to extract images. Here is an example:
 
 
