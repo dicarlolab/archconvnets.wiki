@@ -18,11 +18,11 @@ Now you can use extractnet.py to extract images. Here is an example:
 
 Example Commands
 ---------------
-To extract the nyu model on hvm:
+To extract the model (The last pooling layer, and the fully connected layer above that) on HvM:
 
 python extractnet.py --test-range=0-44 --train-range=0 --data-provider=general-cropped --checkpoint-fs-port=29101 --checkpoint-fs-name=models --checkpoint-db=reference_models --load-query='{"experiment_data.experiment_id": "nyu_model"}' --feature-layer=pool5,fc6 --data-path=/export/storage2/ardila/hvm_batches --dp-params='{"crop_border": 16, "meta_attribute": "obj", "preproc": {"normalize": false, "dtype": "float32", "resize_to": [256, 256], "mode": "RGB", "mask": null, "crop":null}, "batch_size": 128, "dataset_name": ["dldata.stimulus_sets.hvm", "HvMWithDiscfade"]}' --write-db=1 --write-disk=0
 
-To extract the nyu model on the imagenet challenge set
+For the imagenet challenge set:
 
 python extractnet.py --test-range=0-5039 --train-range=0 --data-provider=general-cropped --checkpoint-fs-port=29101 --checkpoint-fs-name=models --checkpoint-db=reference_models --load-query='{"experiment_data.experiment_id": "nyu_model"}' --feature-layer=pool5,fc6 --data-path=/export/storage2/ardila/small_challenge_batches --dp-params='{"crop_border": 16, "meta_attribute": "synset", "preproc": {"normalize": false, "dtype": "float32", "resize_to": [256, 256], "mode": "RGB", "mask": null, "crop":null}, "batch_size": 256, "dataset_name": ["imagenet.dldatasets", "ChallengeSynsets2013_offline"]}' --write-db=1 --write-disk=0
 
