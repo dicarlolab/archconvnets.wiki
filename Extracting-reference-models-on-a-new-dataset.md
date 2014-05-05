@@ -9,7 +9,7 @@ You need to know how many batches are in your dataset. This can be computed as s
 ```python
 import numpy as np
 batchsize = 128 # A good choice for the NYU model since it is large
-np.ceil(len(dataset.meta)/batchsize)
+np.ceil(float(len(dataset.meta))/batchsize)
 ```
 
 
