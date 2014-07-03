@@ -2,6 +2,8 @@
 
 The naming convention is that only changes from the reference simplified model (in unsupervised/simplified_models/configs/layer_3layer_256_linear.cfg) are indicated in the filename/experiment key. The reference model is simply a 3 layer model (filter sizes 7, 5, and 3), with only max pooling non-linearities (window sz 3, stride 2). There are no ReLUs or normalization layers.
 
+The training commands are in unsupervised/simplified_models/.
+
 The number (256 or 128) indicates the number of filters. All layers have the same number of filters. 128 models can be run on the 480 cards. For simplicity, all the pooling parameters are identical at every layer.
 
 **256 models being trained:**
