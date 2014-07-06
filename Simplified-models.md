@@ -21,3 +21,6 @@ The number (256 or 128) indicates the number of filters. All layers have the sam
 * 128 pooling window sz 4, pooling stride 3
 * 128 filter sizes 7, 5, 4
 * 128 filter sizes 7, 6, 3
+
+**64 models being trained:**
+* 64 (the reference; assuming it has any amount of performance, this might be good for preliminary filter substitutions for learning procedures that take more time to learn filters)
