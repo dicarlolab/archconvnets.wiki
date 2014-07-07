@@ -34,6 +34,8 @@ python extractnet.py (in archconvnet/archconvnet/convnet/)
 
 python convnet.py
 
+* Make sure to use the dp-params settings that are same as the one used to train the model you are extracting
+
 Using the features
 ---------------------
 The features will now be available to the dataset via a lazy array using the dldata.stimulus_sets.get_features() method. (See documentation in ImageDatasetBase for get_features and get_extractions)
