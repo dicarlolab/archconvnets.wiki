@@ -11,6 +11,7 @@ module add harvard/centos6/atlas3.10.1
 ```
 
 Install required dependencies:
+(If you don't want to install these, just use `/om/user/hyo/usr/local` for compilation and bash files) 
 ```
 Boost, protobuf, glog, gflags, hdf5, OpenCV, lmdb, leveldb, snappy, cuDNN
 ```
@@ -96,6 +97,7 @@ cuDNN
 ```
 
 Before compile, change caffe's Makefile.config
+(To use your own installation, switch `/om/user/hyo/usr/local` to `LOCAL-PATH-YOU-INSTALLED`)
 ```
 uncomment USE_CUDNN := 1
 CUDA_DIR := /cm/shared/apps/cuda70/toolkit/7.0.28/
@@ -106,7 +108,7 @@ add /om/user/hyo/usr/local/lib and /om/user/hyo/usr/local/lib64 to LIBRARY_DIRS
 ```
 
 Also, edit .bashrc or .bash_profile:
-(Switch `/om/user/hyo/usr/local` to `LOCAL-PATH-YOU-WANT-TO-INSTALL`)
+(To use your own installation, switch `/om/user/hyo/usr/local` to `LOCAL-PATH-YOU-INSTALLED`)
 (Switch `/om/user/hyo/lib/` to `PATH-TO-YOUR-CAFFE-INSTALLED`)
 ```
 export PATH=/om/user/hyo/usr/local/bin:$PATH
