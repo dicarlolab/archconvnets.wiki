@@ -10,6 +10,17 @@ module add harvard/centos6/ffmpeg-9.24.2013
 module add harvard/centos6/atlas3.10.1
 ```
 
+Also, edit .bashrc or .bash_profile:
+(To use your own installation, switch `/om/user/hyo/usr/local` to `LOCAL-PATH-YOU-INSTALLED`)
+(Switch `/om/user/hyo/lib/` to `PATH-TO-YOUR-CAFFE-INSTALLED`)
+```
+export PATH=/om/user/hyo/usr/local/bin:$PATH
+export LD_LIBRARY_PATH=/om/user/hyo/usr/local/lib:\
+/om/user/hyo/usr/local/lib64:\
+/om/user/hyo/lib/caffe/build/lib:$LD_LIBRARY_PATH
+export PYTHONPATH=/om/user/hyo/lib/caffe/python:$PYTHONPATH
+```
+
 Install required dependencies:
 (If you don't want to install these, just use `/om/user/hyo/usr/local` for compilation and bash files) 
 ```
@@ -96,6 +107,12 @@ cuDNN
 	ldconfig -C /om/user/hyo/etc/ld.so.conf 
 ```
 
+When you install dependencies by yourself, somehow caffe can't find some... so do this:
+```
+cd LOCAL-PATH-YOU-INSTALLED
+ln -s libhdf5_hl.so.10 libhdf5_hl.so.8
+```
+
 Before compile, change caffe's Makefile.config
 (To use your own installation, switch `/om/user/hyo/usr/local` to `LOCAL-PATH-YOU-INSTALLED`)
 ```
@@ -105,17 +122,6 @@ PYTHON_INCLUDE := /cm/shared/openmind/anaconda/2.1.0/include/python2.7 \      	/
 PYTHON_LIB := /cm/shared/openmind/anaconda/2.1.0/lib
 add /om/user/hyo/usr/local/include to INCLUDE_DIRS
 add /om/user/hyo/usr/local/lib and /om/user/hyo/usr/local/lib64 to LIBRARY_DIRS
-```
-
-Also, edit .bashrc or .bash_profile:
-(To use your own installation, switch `/om/user/hyo/usr/local` to `LOCAL-PATH-YOU-INSTALLED`)
-(Switch `/om/user/hyo/lib/` to `PATH-TO-YOUR-CAFFE-INSTALLED`)
-```
-export PATH=/om/user/hyo/usr/local/bin:$PATH
-export LD_LIBRARY_PATH=/om/user/hyo/usr/local/lib:\
-/om/user/hyo/usr/local/lib64:\
-/om/user/hyo/lib/caffe/build/lib:$LD_LIBRARY_PATH
-export PYTHONPATH=/om/user/hyo/lib/caffe/python:$PYTHONPATH
 ```
 
 Then, compile
