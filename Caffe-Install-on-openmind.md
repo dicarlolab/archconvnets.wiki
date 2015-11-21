@@ -110,6 +110,7 @@ cuDNN
 When you install dependencies by yourself, somehow caffe can't find some... so do this:
 ```
 cd LOCAL-PATH-YOU-INSTALLED
+ln -s libhdf5.so.10 libhdf5.so.8
 ln -s libhdf5_hl.so.10 libhdf5_hl.so.8
 ```
 
