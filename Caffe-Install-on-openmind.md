@@ -17,6 +17,7 @@ Also, edit .bashrc or .bash_profile:
 export PATH=/om/user/hyo/usr/local/bin:$PATH
 export LD_LIBRARY_PATH=/om/user/hyo/usr/local/lib:\
 /om/user/hyo/usr/local/lib64:\
+/cm/shared/apps/cuda70/toolkit/7.0.28/lib64:\
 /om/user/hyo/lib/caffe/build/lib:$LD_LIBRARY_PATH
 export PYTHONPATH=/om/user/hyo/lib/caffe/python:$PYTHONPATH
 ```
