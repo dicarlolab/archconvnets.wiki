@@ -46,6 +46,9 @@ protobuf
 	make
 	make check
 	make install 
+        (for python)
+        python setup.py build --prefix=/local/path/to/python2.7/site-packages/
+        python setup.py test
 glog
 	git clone https://github.com/google/glog.git
 	cd glog
