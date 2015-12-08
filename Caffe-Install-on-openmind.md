@@ -30,6 +30,7 @@ Boost, protobuf, glog, gflags, hdf5, OpenCV, lmdb, leveldb, snappy, cuDNN
 
 One way to install them:
 (Switch `/om/user/hyo/usr/local` to `LOCAL-PATH-YOU-WANT-TO-INSTALL`)
+(Also make sure you're not using the head node; choose nodes 1-30, e.g., `ssh node017`)
 ```
 Boost>=1.55
 	wget http://sourceforge.net/projects/boost/files/boost/1.59.0/boost_1_59_0.tar.gz
@@ -57,7 +58,7 @@ gflags
 	cd gflags
 	mkdir build && cd build
 	module add openmind/cmake/2.8.12.2
-	ccmake .. (Press ‘c’ to configure the build system and set CMAKE_INSTALL_PREFIX. Continue pressing ‘c’ until ‘g’ option is avalable, then press ‘g’ to generate the cofig file)
+	ccmake .. (Press ‘c’ to configure the build system and set CMAKE_INSTALL_PREFIX. Continue pressing ‘c’ until ‘g’ option is avalable, then press ‘g’ to generate the config file. If you get an error that GLIBCXX_3.4.15 is not found, install cmake via conda.)
 	edit CMakeCache.txt: change CMAKE_CXX_FLAGS:STRING=-fPIC
 	make
 	make install
@@ -81,12 +82,13 @@ OpenCV
 	make install
 lmdb
 	git clone https://github.com/LMDB/lmdb.git
-	cd cd lmdb/libraries/liblmdb
+	cd lmdb/libraries/liblmdb
 	change prefix in Makefile
 	make
 	make prefix=/om/user/hyo/usr/local install
 snappy
-	download snappy-1.1.3.tar.gz and unzip
+	wget https://github.com/google/snappy/releases/download/1.1.3/snappy-1.1.3.tar.gz
+ 	tar -xvf snappy-1.1.3.tar.gz
 	cd snappy
 	./configure --prefix=/om/user/hyo/usr/local
 	make
@@ -98,10 +100,12 @@ leveldb
 	make
 	cp --preserve=links libleveldb.* /om/user/hyo/usr/local/lib
 	cp -r include/leveldb/ /om/user/hyo/usr/local/include/
+	cp mkdir /om/user/hyo/etc
 	cp /etc/ld.so.conf /om/user/hyo/etc/ld.so.conf
 	ldconfig -C /om/user/hyo/etc/ld.so.conf 
 cuDNN
-	register and downaoad from https://developer.nvidia.com/cudnn
+	register and download from https://developer.nvidia.com/cudnn
+	tar -xzvf cudnn-<version>.tgz
 	cd cudnn
 	cp cuda/lib64/lib* /om/user/hyo/usr/local/(cuda?/)lib64/
 	cp cuda/include/cudnn.h /om/user/hyo/usr/local/(cuda?/)include/
@@ -110,7 +114,7 @@ cuDNN
 
 When you install dependencies by yourself, somehow caffe can't find some... so do this:
 ```
-cd LOCAL-PATH-YOU-INSTALLED
+cd LOCAL-PATH-YOU-INSTALLED/lib
 ln -s libhdf5.so.10 libhdf5.so.8
 ln -s libhdf5_hl.so.10 libhdf5_hl.so.8
 ```
