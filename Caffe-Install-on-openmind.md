@@ -38,7 +38,7 @@ Boost>=1.55
  	cd boost_1_59_0
 	./bootstrap.sh --prefix=/om/user/hyo/usr/local
 	./b2 install
-protobuf
+protobuf (if Caffe is not compiling and gives errors about protobuf, you'll need to patch the code from here: https://github.com/xfxyjwf/protobuf/commit/494716a682ef854168e92231a3cdcc89d587d9b9)
 	git clone https://github.com/google/protobuf.git
 	cd protobuf
 	./autogen.sh
@@ -137,6 +137,6 @@ Then, compile
 ```
 make all
 make test
-make runtest
+make runtest (you might need to do this step on a GPU-capable node)
 make pycaffe
 ```
