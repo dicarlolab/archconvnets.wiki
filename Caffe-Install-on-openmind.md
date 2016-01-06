@@ -45,10 +45,14 @@ protobuf (if Caffe is not compiling and gives errors about protobuf, you'll need
 	./configure --prefix=/om/user/hyo/usr/local
 	make
 	make check
-	make install 
-        (for python)
-        python setup.py build --prefix=/local/path/to/python2.7/site-packages/
-        python setup.py test
+	make install
+	For python:
+		if you don't have any local python installation, run the following first:
+			mkdir -p /om/user/hyo/usr/local/lib/python2.7/site-packages
+			and add this path to your PYTHONPATH in .bash_profile
+		then run
+			python setup.py build --prefix=/local/path/to/python2.7/site-packages/
+			python setup.py test
 glog
 	git clone https://github.com/google/glog.git
 	cd glog
